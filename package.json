@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.3.3",
     "@fontsource-variable/schibsted-grotesk": "^6.0.1",
     "@fontsource/dela-gothic-one": "^6.0.0",
     "marked": "^14.1.4",

@@ -14,4 +14,6 @@ To add a project, add an entry to `projects` and a matching screenshot.
 To write an article, copy `src/posts/_template.md`, rename it and write in Markdown.
 The file name becomes the address: `/blog/<name>/`.
 
+The contact form uses Netlify Forms. Turn on form detection in Netlify and add an email notification there.
+
 Without WebGL the site falls back to a flat layout, and it respects reduced motion.

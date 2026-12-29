@@ -1,5 +1,4 @@
 import React, { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
 import { links, projects, stack, stops } from "./content.js";
 import { useWalk } from "./useWalk.js";
 
@@ -27,9 +26,13 @@ function ContactForm({ onSent }) {
     if (status === "sending") return;
     setStatus("sending");
     try {
-      await emailjs.sendForm("service_3tg8hmp", "template_h9e0bwh", form.current, {
-        publicKey: "NmW8BSgYuoRGxpa_X",
+      // Netlify collects the message; public/__forms.html tells it about the form.
+      const res = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams(new FormData(form.current)).toString(),
       });
+      if (!res.ok) throw new Error(`Form returned ${res.status}`);
       form.current.reset();
       setStatus("sent");
       onSent();
@@ -39,7 +42,12 @@ function ContactForm({ onSent }) {
   };
 
   return (
-    <form ref={form} onSubmit={send}>
+    <form ref={form} name="contact" onSubmit={send}>
+      <input type="hidden" name="form-name" value="contact" />
+      <input type="hidden" name="subject" value="New message from your portfolio" />
+      <p hidden>
+        <input name="bot-field" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" />
+      </p>
       <div className="pair">
         <label>
           Name
