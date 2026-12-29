@@ -194,6 +194,10 @@ form .key { margin-bottom: 6px; }
   .hero h1 { font-size: clamp(48px, 8.4vw, 120px); }
   .panel { padding-block: 20px; }
 }
+@media (max-height: 660px) and (min-aspect-ratio: 6/5) {
+  .hero h1 { font-size: clamp(44px, 6.6vw, 96px); }
+  .actions { margin-top: 20px; }
+}
 /* Short windows: compact cards that stay clear of both bars. */
 @media (max-height: 560px) {
   .pin, .right .pin { padding-top: 78px; padding-bottom: 80px; }

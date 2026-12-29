@@ -329,8 +329,8 @@ export class World {
       } else {
         // The photo is cut to the flower's own circle below the shoulders, so
         // the portrait grows out of the bloom instead of ending in a straight line.
-        const r = 2.3;
-        flower.position.y = 3.5;
+        const r = 2;
+        flower.position.y = 2.95;
         petals = this.petals(flower, s.petals, r - 0.3, r - 0.3, 1.5);
         const disc = new Mesh(new CircleGeometry(r, 64), this.paper("#ff9166"));
         disc.position.z = -0.02;
