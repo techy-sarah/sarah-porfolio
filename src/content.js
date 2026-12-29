@@ -10,6 +10,20 @@ export const links = {
   ],
 };
 
+// What search engines and link previews show. Keep titles under 60 characters
+// and descriptions under 160.
+export const seo = {
+  home: {
+    title: "Sarah Akan | Full-Stack Developer in Lagos, Nigeria",
+    description:
+      "Sarah Akan is a full-stack developer in Lagos, Nigeria, building web apps with React, Next.js and Node.js. See the work and hire for freelance projects.",
+  },
+  blog: {
+    title: "Blog | Sarah Akan, Full-Stack Developer",
+    description: "Articles by Sarah Akan, a full-stack developer in Lagos, on building web products from interface to database.",
+  },
+};
+
 // sky: the colour of the world at that stop. petals: [back, front].
 export const projects = [
   {

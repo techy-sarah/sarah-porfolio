@@ -12,6 +12,8 @@ export function parsePost(path, raw) {
     title: meta.title || slug,
     date: meta.date || "",
     summary: meta.summary || "",
+    image: meta.image || "",
+    updated: meta.updated || "",
     draft: meta.draft === "true" || slug.startsWith("_"),
     body: m ? m[2] : raw,
   };

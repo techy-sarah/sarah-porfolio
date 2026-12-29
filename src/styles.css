@@ -75,12 +75,19 @@ h1, h2 { font: 400 1em/1.02 var(--display); text-wrap: balance; }
 .right .pin { justify-items: end; }
 .flat .right .pin > :first-child { order: 2; }
 .still { width: 100%; border: 10px solid var(--ink); border-radius: 12px; }
-.still.person { border: 0; width: auto; max-height: 76vh; justify-self: center; }
+.still.person {
+  border: 0; border-radius: 0; width: auto; max-height: 76vh; justify-self: center;
+  background: radial-gradient(circle closest-side at 50% 56%, #ff9166 99.6%, transparent);
+}
 
 .hero { width: min(54vw, 860px); }
+.hero .line { width: min(100%, 25em); }
 .hero h1 { font-size: clamp(58px, 9.6vw, 168px); line-height: 0.92; margin-left: -0.04em; }
-.role { font: 400 clamp(22px, 2.25vw, 38px)/1.1 var(--display); margin-top: 0.7em; }
-.line { font-size: clamp(17px, 1.4vw, 21px); max-width: 32ch; margin-top: 0.7em; }
+.role { display: block; font-size: clamp(22px, 2.25vw, 38px); line-height: 1.1; margin: 0.7em 0 0 0.1em; }
+.line {
+  margin-top: 1em; padding: 12px 18px;
+  background: var(--cream); border-radius: 14px; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.4; text-wrap: pretty;
+}
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 
 /* Plant markers: a card on a stake, like the labels in a botanical garden. */
@@ -150,7 +157,7 @@ form .key { margin-bottom: 6px; }
   .hero, .tag, .panel, .under { width: 100%; max-width: 620px; }
   .hero h1 { font-size: clamp(44px, 14.5vw, 120px); }
   .role { font-size: clamp(22px, 6vw, 40px); margin-top: 0.4em; }
-  .line { margin-top: 0.4em; }
+  .hero .line { width: auto; margin-top: 0.8em; }
   .actions { margin-top: 18px; }
   .tag h2 { font-size: clamp(30px, 8vw, 52px); }
   .tag p { margin-top: 10px; }
@@ -192,7 +199,7 @@ form .key { margin-bottom: 6px; }
   .pin, .right .pin { padding-top: 78px; padding-bottom: 80px; }
   .hero h1 { font-size: clamp(34px, 8vw, 76px); }
   .role { font-size: 19px; }
-  .line { font-size: 15px; line-height: 1.35; }
+  .line { font-size: 15px; line-height: 1.35; padding: 8px 14px; margin-top: 10px; }
   .actions { margin-top: 14px; }
   .hero .key:not(.ink) { display: none; }
   .tag { padding: 16px 18px; }
@@ -209,7 +216,50 @@ form .key { margin-bottom: 6px; }
 }
 @media (max-height: 560px) and (max-width: 600px) {
   .hero { background: var(--cream); border-radius: 18px; padding: 16px 18px 20px; }
+  .hero .line { padding: 0; margin-top: 6px; }
+}
+/* Nearly square windows: the name keeps to the left of the portrait. */
+@media (min-aspect-ratio: 17/20) and (max-aspect-ratio: 6/5) {
+  .walk #home .pin, .loading #home .pin { align-items: center; justify-items: start; }
+  .walk .hero, .loading .hero { width: 52vw; background: none; padding: 0; }
+  .hero h1 { font-size: clamp(34px, 9.4vw, 120px); }
+  .role { font-size: clamp(16px, 3.6vw, 36px); }
+  .hero .line { width: 100%; padding: 12px 16px; font-size: clamp(15px, 1.9vw, 21px); }
+}
+/* Phones held sideways */
+@media (max-height: 440px) {
+  .bar { padding-block: 6px; }
+  .trail { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .pin, .right .pin { padding-top: 70px; padding-bottom: 62px; }
+  .hero h1 { font-size: clamp(34px, 7vw, 60px); }
+  .hero .actions { margin-top: 10px; }
+  .hero .line { padding: 6px 12px; font-size: 14px; }
+  .key { min-height: 42px; }
+  .tag { padding: 12px 16px; }
+  .tag p { font-size: 14px; }
+  .tag h2 { font-size: 20px; }
+  .tag .key { margin-top: 10px; }
+  .under { width: min(72vw, 640px); }
+  .under dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .under dl div { grid-template-columns: 1fr; }
+}
+@media (max-height: 340px) {
+  .role { font-size: 16px; margin-top: 0.3em; }
+  .hero { padding: 10px 16px 14px; }
   .hero .line { display: none; }
+  .under h2 { display: none; }
+}
+/* The smallest phones */
+@media (max-width: 340px) {
+  .bar { gap: 6px; }
+  .bar nav { gap: 9px; padding-left: 10px; font-size: 14px; }
+  .bar .mark { font-size: 12px; padding: 21px 10px; }
+  .bar .key { padding: 0 10px; font-size: 14px; }
+  .under { padding: 16px; }
+  .under h2 { font-size: 25px; }
+  .under dl { margin-top: 10px; }
+  .under dl div { grid-template-columns: 5.4em 1fr; padding: 6px 0; }
+  .under dt, .under dd { font-size: 14px; line-height: 1.35; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

@@ -327,14 +327,20 @@ export class World {
         this.enter.rotation.set(-0.12, -0.18, 0);
         flower.add(this.enter);
       } else {
-        flower.position.y = 4;
-        petals = this.petals(flower, s.petals, 1.75, 1.75, 1.5);
-        const disc = new Mesh(new CircleGeometry(2.05, 48), this.paper("#ff9166"));
+        // The photo is cut to the flower's own circle below the shoulders, so
+        // the portrait grows out of the bloom instead of ending in a straight line.
+        const r = 2.3;
+        flower.position.y = 3.5;
+        petals = this.petals(flower, s.petals, r - 0.3, r - 0.3, 1.5);
+        const disc = new Mesh(new CircleGeometry(r, 64), this.paper("#ff9166"));
         disc.position.z = -0.02;
-        flower.add(disc);
-        const p = this.portrait("/sarah.webp", 5.15, 6);
-        p.position.z = 0.15;
-        g.add(p);
+        const photo = this.portrait("/sarah.webp", r * 2, (r * 2 * 1000) / 880);
+        photo.position.set(0, -r, 0.02);
+        const stem = new Mesh(merge([ribbon([[0, 2.4], [0.12, 1.5], [0.05, 0.7], [-0.12, 0]], 0.2, 0.3)]), this.paper(INK));
+        stem.position.z = -0.25;
+        flower.add(disc, photo);
+        g.add(stem);
+        this.gateFoot = [stem];
       }
       // Foliage at the foot hides where each subject meets the ground.
       for (let i = 0; i < 5; i++) {
@@ -343,6 +349,7 @@ export class World {
         f.scale.setScalar(0.95 + ((i * 7) % 3) * 0.2);
         f.renderOrder = 3;
         g.add(f);
+        if (s.kind === "gate") this.gateFoot.push(f);
       }
       this.scene.add(g);
       this.blooms.push({ station: s, group: g, petals, flower, open: 0, baseY: flower.position.y });
@@ -474,6 +481,8 @@ export class World {
     this.tallness = 1 - smoothstep(this.camera.aspect, 0.75, 1.15);
     this.camera.fov = lerp(50, 76, this.tallness);
     this.camera.updateProjectionMatrix();
+    // on tall screens the name sits where the grass would be
+    for (const m of this.gateFoot) m.visible = this.camera.aspect > 0.85;
   }
 
   setPointer(x, y) {
@@ -498,7 +507,8 @@ export class World {
   }
 
   stationDirection(s, out) {
-    const t = this.tallness;
+    // the opening portrait stays beside the name until the window is truly tall
+    const t = s.kind === "gate" ? 1 - smoothstep(this.camera.aspect, 0.8, 0.9) : this.tallness;
     const high = s.kind === "project" ? 3.2 : s.kind === "stack" ? DEPTH : 3.6;
     out.set(lerp(s.subject.x * 0.12, s.subject.x, t), lerp(s.kind === "stack" ? DEPTH : 2.9, high, t), s.subject.z);
     out.sub(s.cam).normalize();

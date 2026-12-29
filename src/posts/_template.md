@@ -2,6 +2,7 @@
 title: Your article title
 date: 2026-12-29
 summary: One sentence that makes people want to read it.
+image: /blog/photo.jpg
 draft: true
 ---
 

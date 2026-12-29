@@ -99,9 +99,10 @@ export default function App() {
       <main>
         <Stop id="home" side="left" flat={flat}>
           <div className="hero">
-            <h1>Sarah Akan</h1>
-            <p className="role">Full-stack developer</p>
-            <p className="line">I design, build and ship web products, from interface to database. Available for freelance work.</p>
+            <h1>
+              Sarah Akan <span className="role">Full-stack developer</span>
+            </h1>
+            <p className="line">I design, build and ship web products, from interface to database. Based in Lagos, available for freelance work.</p>
             <div className="actions">
               <a href={`#${projects[0].id}`} className="key ink" onClick={go(projects[0].id)}>Walk through my work</a>
               <a href="#contact" className="key" onClick={go("contact")}>Hire me</a>

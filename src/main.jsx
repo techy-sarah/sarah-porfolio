@@ -1,12 +1,8 @@
 import React from "react";
-import ReactDOM from "react-dom/client";
 import "@fontsource/dela-gothic-one/latin-400.css";
 import "@fontsource-variable/schibsted-grotesk/wght.css";
 import "./styles.css";
+import { mount } from "./mount.jsx";
 import App from "./App.jsx";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+mount(<App />);
