@@ -3,7 +3,6 @@ title: How I built my own exam simulator
 date: 2026-12-29
 summary: Timed mock exams, essay marking and hands-free audio revision, all in one HTML file with no server. Here is how my exam simulator works.
 image: /blog/exam-simulator-exam.webp
-draft: true
 ---
 
 Reading notes tells you what you've seen. An exam asks what you can remember, with a clock running. I wanted to revise under exam conditions, so I built a simulator and then made one for each of six courses.
