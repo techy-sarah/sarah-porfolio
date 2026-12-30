@@ -49,7 +49,7 @@ export const projects = [
     title: "SendMercury",
     desc: "List once, sell on 70+ online stores. I led the build of the vendor and admin dashboards.",
     stack: ["Next.js", "Node.js", "Zustand", "Stripe", "Paystack"],
-    url: "https://sendmercuryapp.com/",
+    url: "https://sendmercury.co.uk/",
     sky: "#ff9166",
     petals: ["#1f3fd6", "#fff3d6"],
   },
