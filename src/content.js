@@ -38,7 +38,7 @@ export const projects = [
   {
     id: "flagstats",
     title: "FlagStats",
-    desc: "One verified career record for African flag football athletes, with live standings and results.",
+    desc: "One verified career record for African flag football athletes. I built the full platform, before a later UI redesign.",
     stack: ["Next.js", "Tailwind CSS", "Cloudinary", "Vercel"],
     url: "https://www.flagstats.africa/",
     sky: "#9bd1ff",
