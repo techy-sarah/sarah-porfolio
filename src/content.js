@@ -101,10 +101,11 @@ export const projects = [
 ];
 
 export const stack = [
-  ["Interface", ["React", "Next.js", "TypeScript", "Astro", "Tailwind CSS"]],
+  ["Interface", ["React", "Next.js", "Vue.js", "TypeScript", "Astro", "Tailwind CSS"]],
   ["Server", ["Node.js", "Django", "REST APIs"]],
-  ["Data", ["Supabase", "Firebase", "Airtable", "Contentful"]],
+  ["Data & CMS", ["Neon", "Supabase", "Firebase", "Airtable", "Sanity", "Contentful"]],
   ["Payments", ["Stripe", "Paystack"]],
+  ["Hosting", ["Cloudflare", "Vercel", "Netlify"]],
 ];
 
 // Every stop on the walk, in order. The 3D route is generated from this list.
