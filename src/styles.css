@@ -253,6 +253,11 @@ form .key { margin-bottom: 6px; }
   .hero .line { display: none; }
   .under h2 { display: none; }
 }
+@media (max-width: 410px) {
+  /* No room for a dot per stop, so show the current one and a count. */
+  .trail li:not(.here) { display: none; }
+  .trail ol::after { content: attr(data-at); padding: 0 8px; font-size: 13px; font-weight: 600; white-space: nowrap; }
+}
 /* Small phones: one button is enough, "Hire me" is already in the header. */
 @media (max-width: 379px) {
   .bar { gap: 8px; }
@@ -262,6 +267,8 @@ form .key { margin-bottom: 6px; }
   .hero .key:not(.ink) { display: none; }
   .hero .line { padding: 10px 14px; font-size: 15px; line-height: 1.35; margin-top: 0.6em; }
   .hero .actions { margin-top: 14px; }
+  .tag { padding: 14px 16px; }
+  .tag p { font-size: 15px; line-height: 1.35; }
 }
 /* The smallest phones */
 @media (max-width: 340px) {

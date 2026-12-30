@@ -36,6 +36,15 @@ export const projects = [
     petals: ["#ff6a2b", "#fff3d6"],
   },
   {
+    id: "flagstats",
+    title: "FlagStats",
+    desc: "One verified career record for African flag football athletes, with live standings and results.",
+    stack: ["Next.js", "Tailwind CSS", "Cloudinary", "Vercel"],
+    url: "https://www.flagstats.africa/",
+    sky: "#9bd1ff",
+    petals: ["#ffb800", "#fff3d6"],
+  },
+  {
     id: "sendmercury",
     title: "SendMercury",
     desc: "List once, sell on 70+ online stores. I led the build of the vendor and admin dashboards.",

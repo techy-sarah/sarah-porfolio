@@ -169,7 +169,7 @@ export default function App() {
       </main>
 
       <nav className="trail" aria-label="Stops on the walk">
-        <ol>
+        <ol data-at={`${current + 1} / ${stops.length}`}>
           {stops.map((s, i) => (
             <li key={s.id} className={i === current ? "here" : i < current ? "done" : ""}>
               <button onClick={() => goTo(i)} aria-label={s.label} aria-current={i === current ? "step" : undefined}>
