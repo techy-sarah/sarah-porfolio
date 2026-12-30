@@ -2,7 +2,7 @@
 export const links = {
   email: "akansarah7@gmail.com",
   phone: "+2349122469375",
-  resume: "/Sarah Akan CV resume.pdf",
+  resume: "/Sarah-Akan-Resume.pdf",
   social: [
     ["GitHub", "https://github.com/techy-sarah"],
     ["LinkedIn", "https://www.linkedin.com/in/sarah-akan-738310222/"],

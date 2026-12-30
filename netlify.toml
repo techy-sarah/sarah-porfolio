@@ -27,3 +27,14 @@
   from = "/blog/modern-frontend-tools-every-developer-should-know"
   to = "/blog/"
   status = 301
+
+# Older resume links open the current one.
+[[redirects]]
+  from = "/Sarah%20Akan%20CV%20resume.pdf"
+  to = "/Sarah-Akan-Resume.pdf"
+  status = 301
+
+[[redirects]]
+  from = "/SARAH%20AKAN%20RESUME.pdf"
+  to = "/Sarah-Akan-Resume.pdf"
+  status = 301
