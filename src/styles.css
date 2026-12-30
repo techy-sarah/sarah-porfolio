@@ -155,8 +155,8 @@ form .key { margin-bottom: 6px; }
 @media (max-aspect-ratio: 1/1) {
   .pin, .right .pin { align-items: end; justify-items: stretch; padding-bottom: 92px; }
   .hero, .tag, .panel, .under { width: 100%; max-width: 620px; }
-  .hero h1 { font-size: clamp(44px, 14.5vw, 120px); }
-  .role { font-size: clamp(22px, 6vw, 40px); margin-top: 0.4em; }
+  .hero h1 { font-size: clamp(30px, 12.3vw, 86px); }
+  .role { font-size: clamp(20px, 5.8vw, 38px); margin-top: 0.35em; }
   .hero .line { width: auto; margin-top: 0.8em; }
   .actions { margin-top: 18px; }
   .tag h2 { font-size: clamp(30px, 8vw, 52px); }
@@ -252,6 +252,16 @@ form .key { margin-bottom: 6px; }
   .hero { padding: 10px 16px 14px; }
   .hero .line { display: none; }
   .under h2 { display: none; }
+}
+/* Small phones: one button is enough, "Hire me" is already in the header. */
+@media (max-width: 379px) {
+  .bar { gap: 8px; }
+  .bar nav { gap: 11px; padding-left: 12px; font-size: 15px; }
+  .bar .mark { font-size: 13px; padding: 21px 11px; }
+  .bar .key { padding: 0 11px; font-size: 15px; }
+  .hero .key:not(.ink) { display: none; }
+  .hero .line { padding: 10px 14px; font-size: 15px; line-height: 1.35; margin-top: 0.6em; }
+  .hero .actions { margin-top: 14px; }
 }
 /* The smallest phones */
 @media (max-width: 340px) {

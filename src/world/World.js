@@ -329,8 +329,9 @@ export class World {
       } else {
         // The photo is cut to the flower's own circle below the shoulders, so
         // the portrait grows out of the bloom instead of ending in a straight line.
-        const r = 2;
-        flower.position.y = 2.95;
+        const r = 1.85;
+        this.gateSpan = (r - 0.3 + 1.5) * 2; // across the open petals
+        flower.position.y = 2.75;
         petals = this.petals(flower, s.petals, r - 0.3, r - 0.3, 1.5);
         const disc = new Mesh(new CircleGeometry(r, 64), this.paper("#ff9166"));
         disc.position.z = -0.02;
@@ -483,11 +484,38 @@ export class World {
     this.camera.updateProjectionMatrix();
     // on tall screens the name sits where the grass would be
     for (const m of this.gateFoot) m.visible = this.camera.aspect > 0.85;
+    this.fitGate();
   }
 
   setPointer(x, y) {
     this.hasPointer = true;
     this.pointer.set((x / window.innerWidth) * 2 - 1, 1 - (y / window.innerHeight) * 2);
+  }
+
+  // On tall screens the portrait fills the gap between the header and the name.
+  // Both edges are in pixels from the top of the screen.
+  setHeroGap(top, bottom) {
+    this.gap = { top, bottom };
+    this.fitGate();
+  }
+
+  fitGate() {
+    const { flower } = this.blooms[0];
+    const w = this.canvas.clientWidth || window.innerWidth;
+    const h = this.canvas.clientHeight || window.innerHeight;
+    const s = this.route.stations[0];
+    this.gatePitch = null;
+    flower.scale.setScalar(1);
+    this.blooms[0].baseY = 2.75;
+    if (!this.gap || this.camera.aspect > 0.85) return;
+    const half = Math.tan(MathUtils.degToRad(this.camera.fov / 2));
+    const reach = Math.hypot(s.subject.x - s.cam.x, s.subject.z - s.cam.z);
+    const size = clamp(this.gap.bottom - this.gap.top - 22, 120, w * 0.98);
+    const span = (size / h) * 2 * half * reach;
+    flower.scale.setScalar(span / this.gateSpan);
+    this.blooms[0].baseY = Math.max(2.75, span / 2 + 0.3); // keeps the lowest petals off the ground
+    const middle = ((this.gap.top + this.gap.bottom) / 2 + 6) / h;
+    this.gatePitch = Math.atan2(this.blooms[0].baseY - s.cam.y, reach) - Math.atan((1 - 2 * middle) * half);
   }
 
   // The link under the pointer, if a project screen is close enough to read.
@@ -510,13 +538,13 @@ export class World {
     // the opening portrait stays beside the name until the window is truly tall
     const t = s.kind === "gate" ? 1 - smoothstep(this.camera.aspect, 0.8, 0.9) : this.tallness;
     const high = s.kind === "project" ? 3.2 : s.kind === "stack" ? DEPTH : 3.6;
-    out.set(lerp(s.subject.x * 0.12, s.subject.x, t), lerp(s.kind === "stack" ? DEPTH : 2.9, high, t), s.subject.z);
+    out.set(lerp(s.subject.x * 0.12, s.subject.x, t), lerp(s.kind === "stack" ? DEPTH : s.kind === "gate" ? 3.35 : 2.9, high, t), s.subject.z);
     out.sub(s.cam).normalize();
     if (t) {
       // On tall screens the subject sits in the upper part and copy below it.
       const drop = MathUtils.degToRad(17) * t;
       const flat = Math.hypot(out.x, out.z);
-      const pitch = Math.atan2(out.y, flat) - drop;
+      const pitch = s.kind === "gate" && this.gatePitch !== null ? this.gatePitch : Math.atan2(out.y, flat) - drop;
       out.set((out.x / flat) * Math.cos(pitch), Math.sin(pitch), (out.z / flat) * Math.cos(pitch));
     }
     return out;

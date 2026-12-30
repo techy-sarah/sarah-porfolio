@@ -40,8 +40,18 @@ export function useWalk(canvasRef) {
     const onScroll = () => {
       raf ||= requestAnimationFrame(read);
     };
+    // Tells the portrait how much room there is above the name.
+    const hero = document.querySelector(".hero");
+    const measure = () => {
+      const pin = hero.parentElement.getBoundingClientRect().top;
+      const header = document.querySelector(".bar .mark").getBoundingClientRect().bottom;
+      world.current?.setHeroGap(header, hero.getBoundingClientRect().top - pin);
+    };
+    const heroSize = new ResizeObserver(measure);
+    heroSize.observe(hero);
     const onResize = () => {
       world.current?.resize();
+      measure();
       onScroll();
     };
     const onMove = (e) => {
@@ -78,6 +88,7 @@ export function useWalk(canvasRef) {
         ]);
         if (cancelled) return;
         world.current = new World(canvasRef.current, stops, { reduced });
+        measure();
         if (import.meta.env.DEV) window.__world = world.current;
         setMode("walk");
         read();
@@ -90,6 +101,7 @@ export function useWalk(canvasRef) {
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
+      heroSize.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", onMove);
